@@ -6,7 +6,7 @@ My Fedora + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://github.c
 - **OS:** Fedora 45
 - **Compositor:** niri 26.04
 - **Shell / bar:** Noctalia 5.6.0
-- **Terminal:** Alacritty
+- **Terminal:** kitty
 - **Shell:** fish
 - **Fetch:** fastfetch
 
@@ -29,13 +29,13 @@ My Fedora + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://github.c
 |-------------|-------------------------|-------------------------------------------------|
 | `niri`      | `~/.config/niri`        | `config.kdl`, keybind cheatsheet, helper scripts |
 | `noctalia`  | `~/.config/noctalia`    | `config.toml`                                   |
-| `alacritty` | `~/.config/alacritty`   | `alacritty.toml`, Noctalia color theme          |
+| `kitty`     | `~/.config/kitty`       | `kitty.conf` (cursor trail, transparency), Noctalia color theme |
 | `fish`      | `~/.config/fish`        | `config.fish`, prompt, greeting, functions      |
 | `fastfetch` | `~/.config/fastfetch`   | boxed layout configs, shark logos               |
 
 ## Requirements
 
-- niri, Noctalia, Alacritty, fish, fastfetch
+- niri, Noctalia, kitty, fish, fastfetch
 - A [Nerd Font](https://www.nerdfonts.com/) (for fastfetch / prompt icons)
 - Python 3 (for `niri/scripts/fill-empty-workspace.py`)
 - GNU Stow
@@ -48,7 +48,7 @@ Each top-level folder is a [GNU Stow](https://www.gnu.org/software/stow/) packag
 sudo dnf install stow git
 git clone https://github.com/Danish-Iskandar/Niri_DotFiles-MDI ~/dotfiles
 cd ~/dotfiles
-stow niri noctalia alacritty fish fastfetch   # or just the ones you want
+stow niri noctalia kitty fish fastfetch   # or just the ones you want
 ```
 
 Back up or remove any existing `~/.config/<app>` folder first, otherwise stow will refuse to overwrite it.

@@ -53,7 +53,7 @@ if status is-interactive
     abbr -a niriconf 'code ~/.config/niri/config.kdl'
     abbr -a nirival 'niri validate'
     abbr -a fishconf 'code ~/.config/fish/config.fish'
-    abbr -a alaconf 'code ~/.config/alacritty/alacritty.toml'
+    abbr -a kittyconf 'code ~/.config/kitty/kitty.conf'
 
     # --- Coloured cat (bat) ------------------------------------------------
     # Use "command cat" for the original.
