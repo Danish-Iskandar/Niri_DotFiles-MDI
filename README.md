@@ -10,7 +10,18 @@ My Fedora + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://github.c
 - **Shell:** fish
 - **Fetch:** fastfetch
 
+## Screenshots
+
+![Desktop: fastfetch, ASCII art and an audio visualizer tiled in niri](screenshots/desktop.png)
+
+![Noctalia control center](screenshots/control-center.png)
+
+<details>
+<summary>Keybind cheatsheet</summary>
+
 ![niri keybinds](niri/.config/niri/keybinds.png)
+
+</details>
 
 ## Contents
 
