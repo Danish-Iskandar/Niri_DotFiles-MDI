@@ -1,0 +1,73 @@
+// fastfetch config. Colours are terminal colour names, so they follow Noctalia.
+// To hide a line, put // in front of it. Run "fastfetch" to see the result.
+// In kitty the real photo is shown instead (see ~/.config/fish/functions/fastfetch.fish).
+// Keep lines under about 60 characters, or they get cut off in a half-width window.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        // Bigger logo: logos/shark-pixel-40x23.txt with width 40, height 23, top 3.
+        // Same art in letters: logos/shark-ascii.txt (40x23).
+        // For the Fedora logo: "type": "builtin", "source": "fedora", and delete width/height.
+        "type": "file-raw",
+        "source": "~/.config/fastfetch/logos/shark-pixel.txt",
+        "width": 24,
+        "height": 14,
+        "color": { "1": "green", "2": "white" },
+        "padding": { "top": 9, "left": 2, "right": 3 }
+    },
+
+    "display": {
+        "separator": " ",
+        "color": { "keys": "green", "title": "green" },
+        "key": { "width": 14 },
+        "percent": { "type": ["num", "num-color", "bar"] },
+        // Usage bars on Memory and Disk: green part used, grey part free.
+        "bar": {
+            "char": { "elapsed": "━", "total": "━" },
+            "border": { "left": "", "right": "" },
+            "color": { "elapsed": "green", "total": "bright_black" },
+            "width": 10
+        }
+    },
+
+    "modules": [
+        "title",
+        "break",
+
+        // --- System ---
+        { "type": "custom", "format": "{#green}╭─ System ───────────────────────────────────" },
+        { "type": "custom", "format": "{#green}│" },
+        { "type": "os",       "key": "│  OS",       "format": "{name} {version-id}" },
+        { "type": "host",     "key": "│  Host",     "format": "{family}" },
+        { "type": "kernel",   "key": "│  Kernel",   "format": "{release}" },
+        { "type": "packages", "key": "│  Packages", "format": "{rpm} rpm, {flatpak-all} flatpak, {snap} snap" },
+        { "type": "uptime",   "key": "│  Uptime" },
+        { "type": "custom", "format": "{#green}│" },
+
+        // --- Desktop ---
+        { "type": "custom", "format": "{#green}├─ Desktop ──────────────────────────────────" },
+        { "type": "custom", "format": "{#green}│" },
+        { "type": "wm",           "key": "│  WM",       "format": "{pretty-name} {version}" },
+        { "type": "shell",        "key": "│  Shell",    "format": "{pretty-name} {version}" },
+        { "type": "terminal",     "key": "│  Terminal", "format": "{pretty-name} {version}" },
+        { "type": "terminalfont", "key": "│  Font" },
+        { "type": "icons",        "key": "│  Icons",    "format": "{icons2}" },
+        { "type": "cursor",       "key": "│  Cursor",   "format": "{theme}" },
+        { "type": "display",      "key": "│  Display",  "format": "{width}x{height} @ {refresh-rate} Hz, {inch}\"" },
+        { "type": "custom", "format": "{#green}│" },
+
+        // --- Hardware ---
+        { "type": "custom", "format": "{#green}├─ Hardware ─────────────────────────────────" },
+        { "type": "custom", "format": "{#green}│" },
+        { "type": "cpu",     "key": "│  CPU",     "format": "{name} ({cores-logical})" },
+        { "type": "gpu",     "key": "│  GPU",     "format": "{name}" },
+        { "type": "memory",  "key": "│  Memory",  "format": "{percentage-bar} {used} / {total} ({percentage})" },
+        { "type": "disk",    "key": "│  Disk",    "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage})" },
+        { "type": "battery", "key": "│  Battery", "format": "{capacity} ({status})" },
+        { "type": "custom", "format": "{#green}│" },
+        { "type": "custom", "format": "{#green}╰────────────────────────────────────────────" },
+        "break",
+        { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
+    ]
+}

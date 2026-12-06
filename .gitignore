@@ -1,0 +1,6 @@
+# old/backup copies
+*.bak
+*.save
+
+# machine-specific fish state (rewritten by fish)
+fish/.config/fish/fish_variables

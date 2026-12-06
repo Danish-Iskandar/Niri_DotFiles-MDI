@@ -1,0 +1,74 @@
+// fastfetch config, boxed layout. Colours are terminal colour names, so they follow Noctalia.
+// In kitty the real photo is shown instead of the text logo (see ~/.config/fish/functions/fastfetch.fish).
+// The old single-box layout is in config-simple.jsonc: run  fastfetch -c ~/.config/fastfetch/config-simple.jsonc
+//
+// Layout: the logo takes 30 columns and each box is 58 wide, so the right border sits at column 88.
+// "\u001b[88G" at the end of a format jumps to that column. If you resize the logo, change 88 everywhere.
+// Values must stay under 48 characters or they run into the right border.
+// Icons are Nerd Font symbols: kitty has them built in; other terminals need a Nerd Font.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        // Bigger logo: logos/shark-pixel-40x23.txt with width 40, height 23 (then move the borders).
+        "type": "file-raw",
+        "source": "~/.config/fastfetch/logos/shark-pixel.txt",
+        "width": 24,
+        "height": 14,
+        "padding": { "top": 1, "left": 3, "right": 3 }
+    },
+
+    "display": {
+        "separator": " ",
+        "color": { "keys": "default", "output": "default" },
+        "key": { "width": 9 },
+        "percent": { "type": ["num", "num-color", "bar"] },
+        "bar": {
+            "char": { "elapsed": "━", "total": "━" },
+            "border": { "left": "", "right": "" },
+            "color": { "elapsed": "green", "total": "90" },
+            "width": 10
+        }
+    },
+
+    "modules": [
+
+        // ──── Hardware ────
+        {"type": "custom", "format": "{#90}╭───────────────────────{#green} Hardware {#90}───────────────────────╮"},
+        {"type": "host", "key": "{#90}│ {#green}󰌢 PC:", "format": "{family}\u001b[88G{#90}│"},
+        {"type": "cpu", "key": "{#90}│ ├ {#green}󰻠", "format": "{name} ({cores-logical}) @ {freq-max}\u001b[88G{#90}│"},
+        {"type": "gpu", "key": "{#90}│ ├ {#green}󰢮", "format": "{name} [{type}]\u001b[88G{#90}│"},
+        {"type": "memory", "key": "{#90}│ ├ {#green}󰍛", "format": "{percentage-bar} {used} / {total} ({percentage})\u001b[88G{#90}│"},
+        {"type": "disk", "key": "{#90}│ ├ {#green}󰋊", "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage})\u001b[88G{#90}│", "folders": "/"},
+        {"type": "display", "key": "{#90}│ ├ {#green}󰍹", "format": "{width}x{height} @ {refresh-rate} Hz, {inch}\" [{type}]\u001b[88G{#90}│"},
+        {"type": "battery", "key": "{#90}│ └ {#green}󰁹", "format": "{capacity} ({status})\u001b[88G{#90}│"},
+        {"type": "custom", "format": "{#90}╰────────────────────────────────────────────────────────╯"},
+        "break",
+
+        // ──── Software ────
+        {"type": "custom", "format": "{#90}╭───────────────────────{#blue} Software {#90}───────────────────────╮"},
+        {"type": "os", "key": "{#90}│ {#blue} OS:", "format": "{name} {version-id}\u001b[88G{#90}│"},
+        {"type": "kernel", "key": "{#90}│ ├ {#blue}󰌽", "format": "{release}\u001b[88G{#90}│"},
+        {"type": "packages", "key": "{#90}│ ├ {#blue}󰏖", "format": "{rpm} (rpm), {flatpak-all} (flatpak), {snap} (snap)\u001b[88G{#90}│"},
+        {"type": "title", "key": "{#90}│ ├ {#blue}󰀄", "format": "{user-name}@{host-name}\u001b[88G{#90}│"},
+        {"type": "shell", "key": "{#90}│ ├ {#blue}󰈺", "format": "{pretty-name} {version}\u001b[88G{#90}│"},
+        {"type": "terminal", "key": "{#90}│ ├ {#blue}󰆍", "format": "{pretty-name} {version}\u001b[88G{#90}│"},
+        {"type": "terminalfont", "key": "{#90}│ └ {#blue}󰛖", "format": "{name} ({size}pt)\u001b[88G{#90}│"},
+        {"type": "custom", "format": "{#90}│\u001b[88G{#90}│"},
+        {"type": "wm", "key": "{#90}│ {#magenta}󰨇 WM:", "format": "{pretty-name} {version} ({protocol-name})\u001b[88G{#90}│"},
+        {"type": "command", "key": "{#90}│ ├ {#magenta}󰖲", "format": "{result}\u001b[88G{#90}│", "text": "noctalia --version | sed 's/^noctalia v/Noctalia /'"},
+        {"type": "lm", "key": "{#90}│ ├ {#magenta}󰍂", "format": "{pretty-name} {version}\u001b[88G{#90}│"},
+        {"type": "icons", "key": "{#90}│ ├ {#magenta}󰀻", "format": "{icons2}\u001b[88G{#90}│"},
+        {"type": "cursor", "key": "{#90}│ └ {#magenta}󰆿", "format": "{theme}\u001b[88G{#90}│"},
+        {"type": "custom", "format": "{#90}╰────────────────────────────────────────────────────────╯"},
+        "break",
+
+        // ──── Uptime / Age ────
+        {"type": "custom", "format": "{#90}╭─────────────────────{#yellow} Uptime / Age {#90}─────────────────────╮"},
+        {"type": "command", "key": "{#90}│ {#yellow}󰃭 OS Age", "keyWidth": 13, "text": "d=$(stat -c %W /); echo \"$(( ($(date +%s) - d) / 86400 )) days (since $(date -d @$d +%Y-%m-%d))\"", "format": "{result}\u001b[88G{#90}│"},
+        {"type": "uptime", "key": "{#90}│ {#yellow}󰅐 Uptime", "keyWidth": 13, "format": "{formatted}\u001b[88G{#90}│"},
+        {"type": "custom", "format": "{#90}╰────────────────────────────────────────────────────────╯"},
+        "break",
+        {"type": "colors", "symbol": "circle", "paddingLeft": 21}
+    ]
+}
