@@ -447,6 +447,10 @@ binds {
     Mod+B hotkey-overlay-title="Open Browser: Zen" { spawn "/home/danish/.config/niri/scripts/focus-or-launch.sh" "^app\\.zen_browser\\.zen$" "flatpak" "run" "app.zen_browser.zen"; }
     Mod+E hotkey-overlay-title="Open File Manager: Luciole" { spawn "/home/danish/.config/niri/scripts/focus-or-launch.sh" "^dev\\.noctalia\\.luciole$" "luciole"; }
     Mod+Shift+S hotkey-overlay-title="Open Spotify" { spawn "/home/danish/.config/niri/scripts/focus-or-launch.sh" "^spotify$" "flatpak" "run" "com.spotify.Client"; }
+    // Win+P style display switcher: laptop only / monitor only / both (scripts/display-mode.sh).
+    Mod+P hotkey-overlay-title="Display Mode (laptop/monitor/both)" { spawn "/home/danish/.config/niri/scripts/display-mode.sh"; }
+    // Toggle: closing the lid won't suspend while this is on (scripts/lid-awake-toggle.sh).
+    Mod+Ctrl+P hotkey-overlay-title="Toggle: Lid Close Won't Sleep" { spawn "/home/danish/.config/niri/scripts/lid-awake-toggle.sh"; }
     // Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
