@@ -23,6 +23,19 @@ My Fedora + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://github.c
 
 </details>
 
+## Extra keybinds
+
+These are on the cheatsheet too. Each one runs a script from `niri/scripts/`.
+
+| Keys           | What it does |
+|----------------|--------------|
+| `Mod+E`        | Open the Luciole file manager, or jump to its window if it's already open |
+| `Mod+P`        | Display menu like Windows' Win+P: laptop only, monitor only, or both (`display-mode.sh`) |
+| `Mod+Ctrl+P`   | Turn "closing the lid won't sleep" on or off (`lid-awake-toggle.sh`) |
+
+- `display-mode.sh` also works from a terminal: `display-mode.sh laptop`, `monitor` or `both`. The choice is undone when niri restarts or reloads its config.
+- The lid toggle needs no root. It holds a `systemd-inhibit` lock on the lid switch, which ends when you log out or reboot. Sleeping after idle time and the Sleep button still work.
+
 ## Contents
 
 | Package     | Installs to             | What's inside                                   |
@@ -38,6 +51,7 @@ My Fedora + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://github.c
 - niri, Noctalia, kitty, fish, fastfetch
 - A [Nerd Font](https://www.nerdfonts.com/) (for fastfetch / prompt icons)
 - Python 3 (for `niri/scripts/fill-empty-workspace.py`)
+- jq (for `focus-or-launch.sh`), fuzzel (for the `Mod+P` display menu), `notify-send` (for the lid toggle's notifications)
 - GNU Stow
 
 ## Install
@@ -58,6 +72,7 @@ Back up or remove any existing `~/.config/<app>` folder first, otherwise stow wi
 - `niri/config.kdl` uses absolute paths under `/home/danish/`. Change them if your username is different.
 - Noctalia's wallpaper points to `~/Pictures/Backgrounds/02. Green Lush.png`, which isn't included in this repo.
 - Browser/Spotify keybinds launch the Flatpak versions (Zen Browser, Spotify).
+- `display-mode.sh` names the outputs `eDP-1` (laptop) and `HDMI-A-1` (external). Run `niri msg outputs` and edit the two variables at the top of the script if yours are different.
 
 ## Updating
 
